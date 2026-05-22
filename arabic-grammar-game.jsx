@@ -306,6 +306,450 @@ const UNITS = [
   },
 ];
 
+const INTERMEDIATE_UNITS = [
+  {
+    id: "i1", title: "الإعراب", titleEn: "I'raab — Grammatical Cases", icon: "إ", color: "#A0522D",
+    lessons: [
+      {
+        id: "i1-1", title: "المعرب والمبني", titleEn: "Declinable vs Indeclinable", xp: 40,
+        theory: {
+          arabic: "الكلمة إما معربة تتغير حركتها أو مبنية تبقى حركتها ثابتة",
+          english: "Every word in Arabic is either mu'rab (مُعرَب — declinable: its ending changes with grammatical role) or mabni (مَبنِي — indeclinable: its ending never changes regardless of role). This is the foundation of i'raab.",
+          examples: [
+            { ar: "رَجُلٌ / رَجُلًا / رَجُلٍ", en: "mu'rab — ending changes: ٌ / ً / ٍ" },
+            { ar: "هُوَ / هِيَ / أَنَا", en: "mabni — pronouns: ending never changes" },
+            { ar: "الَّذِي / هَذَا / حَيْثُ", en: "mabni — relative/demonstrative/adverbs: fixed" },
+          ],
+          rule: "Signs of i'raab: Raf' (رفع) = dammah ُ, Nasb (نصب) = fathah َ, Jarr (جر) = kasrah ِ, Jazm (جزم) = sukoon ْ. Mabni words are: pronouns, demonstratives, relative pronouns, most particles, and some adverbs.",
+        },
+        questions: [
+          { type: "mcq", prompt: "A مُعرَب (declinable) word is one that:", options: ["Never changes its ending", "Changes its ending based on grammatical role", "Always ends in dammah", "Has no vowel signs"], answer: 1, explain: "مُعرَب = declinable: its final vowel changes (ُ/َ/ِ) depending on whether it is subject, object, or after a preposition." },
+          { type: "mcq", prompt: "Which word is مَبنِي (indeclinable — never changes)?", options: ["رَجُلٌ", "الْكِتَابُ", "هُوَ", "مُسْلِمٌ"], answer: 2, explain: "هُوَ (he) is a pronoun — مبني. Its form never changes regardless of its grammatical role." },
+          { type: "mcq", prompt: "What is the sign of Raf' (رفع — nominative)?", options: ["Fathah َ", "Kasrah ِ", "Dammah ُ", "Sukoon ْ"], answer: 2, explain: "Raf' (رفع) = dammah ُ. This marks the فاعل, مبتدأ, and خبر." },
+          { type: "tap_correct", prompt: "Tap all مَبنِي (indeclinable) words:", words: [
+            { ar: "هَذَا", correct: true }, { ar: "رَجُلٌ", correct: false },
+            { ar: "الَّذِي", correct: true }, { ar: "مُسْلِمٌ", correct: false },
+            { ar: "أَنَا", correct: true }, { ar: "كِتَابٌ", correct: false },
+            { ar: "حَيْثُ", correct: true },
+          ], explain: "Mabni words include: pronouns (أنا، هو، هي), demonstratives (هذا), relative pronouns (الذي), and most adverbs (حيث)." },
+          { type: "mcq", prompt: "The 4 signs of i'raab in order (raf', nasb, jarr, jazm) are:", options: ["ُ / َ / ِ / ْ", "ِ / ُ / َ / ْ", "َ / ُ / ِ / ْ", "ْ / ُ / َ / ِ"], answer: 0, explain: "Raf' ُ → Nasb َ → Jarr ِ → Jazm ْ. Jazm only applies to verbs (الفعل المضارع)." },
+        ]
+      },
+      {
+        id: "i1-2", title: "المرفوعات", titleEn: "Marfoo'aat — Words in Raf'", xp: 45,
+        theory: {
+          arabic: "المرفوعات هي الأسماء التي تأخذ الضمة في آخرها",
+          english: "Marfoo' (مرفوع) words take dammah (ُ) as their sign. The main marfoo' nouns are: مبتدأ (subject of nominal sentence), خبر (predicate), فاعل (doer of verb), نائب الفاعل (substitute subject in passive), and others.",
+          examples: [
+            { ar: "جَاءَ زَيْدٌ — زَيْدٌ فاعل مرفوع", en: "Zayd came — Zayd is marfoo' as فاعل" },
+            { ar: "الرَّجُلُ عَالِمٌ — كلاهما مرفوع", en: "The man is learned — both are marfoo'" },
+            { ar: "ضُرِبَ الْوَلَدُ — الولد نائب الفاعل مرفوع", en: "The boy was hit — الولد is marfoo' as substitute subject" },
+          ],
+          rule: "The main marfoo' categories: (1) مبتدأ, (2) خبر, (3) فاعل, (4) نائب الفاعل. They all take dammah (ُ) if singular, or واو if masculine sound plural (مسلمون), or ألف if dual (مسلمان).",
+        },
+        questions: [
+          { type: "mcq", prompt: "In 'جَاءَ زَيْدٌ' (Zayd came), زَيْدٌ is:", options: ["مفعول به (object)", "فاعل مرفوع (marfoo' subject)", "مبتدأ (nominal subject)", "حال (state)"], answer: 1, explain: "زَيْدٌ is فاعل — the one who came. فاعل is always مرفوع (dammah ُ or ٌ)." },
+          { type: "mcq", prompt: "In the passive 'ضُرِبَ الْوَلَدُ' (the boy was hit), الوَلَدُ is:", options: ["فاعل", "نائب الفاعل مرفوع", "مفعول به", "مبتدأ"], answer: 1, explain: "In passive voice, the object takes the place of the subject and becomes نائب الفاعل — it is still مرفوع (dammah)." },
+          { type: "tap_correct", prompt: "Tap all MARFOO' words in these sentences:", words: [
+            { ar: "الطَّالِبُ", correct: true }, { ar: "الْكِتَابَ", correct: false },
+            { ar: "مُجْتَهِدٌ", correct: true }, { ar: "فِي الْفَصْلِ", correct: false },
+            { ar: "جَاءَ الْأُسْتَاذُ", correct: true },
+          ], explain: "Marfoo' words have dammah: الطالبُ (مبتدأ), مجتهدٌ (خبر), الأستاذُ (فاعل)." },
+          { type: "mcq", prompt: "The dual مُسْلِمَانِ is marfoo'. What marks the raf' in the dual?", options: ["Dammah ُ", "ألف (ان- ending)", "واو (ون- ending)", "Fathah َ"], answer: 1, explain: "In the dual, raf' is marked by ان (e.g. مُسلِمَانِ), nasb/jarr by ين (مُسلِمَيْنِ)." },
+        ]
+      }
+    ]
+  },
+  {
+    id: "i2", title: "المنصوبات والمجرورات", titleEn: "Nasb & Jarr Cases", icon: "ن", color: "#2F6B5A",
+    lessons: [
+      {
+        id: "i2-1", title: "المنصوبات", titleEn: "Mansoobaat — Words in Nasb", xp: 45,
+        theory: {
+          arabic: "المنصوبات هي الأسماء التي تأخذ الفتحة",
+          english: "Mansob (منصوب) words take fathah (َ) as their sign. Key mansob nouns: مفعول به (direct object), حال (state/condition), مفعول مطلق (absolute object), مفعول له (object of reason), مفعول فيه/ظرف (adverb), تمييز (specification).",
+          examples: [
+            { ar: "ضَرَبَ زَيْدٌ عَمْرًا — عمرًا مفعول به منصوب", en: "Zayd hit Amr — عمرًا is mansob as direct object" },
+            { ar: "جَاءَ زَيْدٌ رَاكِبًا — رَاكِبًا حال منصوب", en: "Zayd came riding — راكبًا is mansob as حال" },
+            { ar: "ضَرَبْتُهُ تَأْدِيبًا — تأديبًا مفعول له", en: "I hit him to discipline — تأديبًا is mansob as مفعول له" },
+          ],
+          rule: "The 5 types of مفعول: (1) مفعول به (direct object), (2) مفعول مطلق (absolute/cognate object — same root as verb), (3) مفعول له (object of reason — why), (4) مفعول معه (accompaniment — with واو المعية), (5) مفعول فيه/ظرف (time/place adverb). All are منصوب.",
+        },
+        questions: [
+          { type: "mcq", prompt: "In 'ضَرَبَ زَيْدٌ عَمْرًا', what is عَمْرًا?", options: ["فاعل مرفوع", "مفعول به منصوب", "خبر", "حال"], answer: 1, explain: "عَمْرًا is the direct object (مفعول به) — the one being hit. It takes fathah (ً)." },
+          { type: "mcq", prompt: "'جَاءَ زَيْدٌ رَاكِبًا' — رَاكِبًا is:", options: ["مفعول به", "فاعل", "حال منصوب (state)", "مبتدأ"], answer: 2, explain: "رَاكِبًا = حال — it describes the condition of Zayd at the time he came. حال is always منصوب." },
+          { type: "mcq", prompt: "مفعول مطلق means:", options: ["The direct object", "An absolute/cognate object — same root as the verb (for emphasis or description)", "The time/place of the action", "The reason for the action"], answer: 1, explain: "مفعول مطلق uses the same root as the verb: ضَرَبْتُهُ ضَرْبًا (I hit him a hitting). It adds emphasis or describes the type/number of the action." },
+          { type: "tap_correct", prompt: "Tap all MANSOB (فتحة) words:", words: [
+            { ar: "عَمْرًا", correct: true }, { ar: "زَيْدٌ", correct: false },
+            { ar: "رَاكِبًا", correct: true }, { ar: "الرَّجُلُ", correct: false },
+            { ar: "تَأْدِيبًا", correct: true }, { ar: "الْعَالِمُ", correct: false },
+          ], explain: "Mansob words take fathah (َ/ً): مفعول به، حال، مفعول له — all end in fathah or two fathahs." },
+        ]
+      },
+      {
+        id: "i2-2", title: "أسماء الموصول", titleEn: "Relative Pronouns", xp: 40,
+        theory: {
+          arabic: "الأسماء الموصولة تربط الجملة بما قبلها",
+          english: "Relative pronouns (أسماء الموصول) are indeclinable (مبني). They connect a relative clause (صلة الموصول) to what precedes it. The clause after them must contain a pronoun that refers back (عائد).",
+          examples: [
+            { ar: "الَّذِي — جَاءَ الَّذِي نَصَرَ زَيْدًا", en: "الَّذِي = who/that (S/M): The one who helped Zayd came" },
+            { ar: "الَّتِي — جَاءَتِ الَّتِي نَصَرَتْ زَيْدًا", en: "الَّتِي = who/that (S/F): The one (F) who helped Zayd came" },
+            { ar: "الَّذِينَ — جَاءَ الَّذِينَ نَصَرُوا زَيْدًا", en: "الَّذِينَ = who/that (P/M): Those who helped Zayd came" },
+          ],
+          rule: "Table: الَّذِي (S/M), الَّتِي (S/F), اللَّذَانِ (D/M Raf'), اللَّذَيْنِ (D/M Nasb/Jarr), اللَّوَاتِي or اللَّاتِي (P/F), الَّذِينَ (P/M). All mabni except the duals. The صلة الموصول (relative clause) must be a complete sentence with an عائد (back-referring pronoun).",
+        },
+        questions: [
+          { type: "mcq", prompt: "الَّذِي is used for:", options: ["Singular feminine", "Singular masculine", "Plural masculine", "Dual feminine"], answer: 1, explain: "الَّذِي = who/that for singular masculine (S/M). e.g. جَاءَ الرَّجُلُ الَّذِي نَصَرَكَ = The man who helped you came." },
+          { type: "mcq", prompt: "In 'جَاءَ الَّذِي نَصَرَ زَيْدًا', what is the عائد (back-referent) in the clause?", options: ["الَّذِي", "زَيْدًا", "The hidden هُوَ in نَصَرَ", "جَاءَ"], answer: 2, explain: "The عائد is the hidden pronoun هُوَ embedded in نَصَرَ (he helped) — it refers back to الَّذِي." },
+          { type: "mcq", prompt: "Which relative pronoun is used for plural masculine (P/M)?", options: ["الَّذِي", "الَّتِي", "الَّذِينَ", "اللَّذَانِ"], answer: 2, explain: "الَّذِينَ = who/that (P/M): الرِّجَالُ الَّذِينَ جَاؤُوا = the men who came." },
+          { type: "tap_correct", prompt: "Tap all relative pronouns (أسماء الموصول):", words: [
+            { ar: "الَّذِي", correct: true }, { ar: "هُوَ", correct: false },
+            { ar: "الَّتِي", correct: true }, { ar: "هَذَا", correct: false },
+            { ar: "الَّذِينَ", correct: true }, { ar: "أَنَا", correct: false },
+          ], explain: "Relative pronouns: الَّذِي، الَّتِي، الَّذِينَ، اللَّاتِي، اللَّذَانِ etc. هُوَ/هَذَا/أَنَا are personal/demonstrative pronouns." },
+        ]
+      }
+    ]
+  },
+  {
+    id: "i3", title: "أسماء الإشارة والضمائر", titleEn: "Demonstratives & Pronouns", icon: "ذ", color: "#5A2D8A",
+    lessons: [
+      {
+        id: "i3-1", title: "أسماء الإشارة", titleEn: "Demonstrative Pronouns", xp: 40,
+        theory: {
+          arabic: "أسماء الإشارة تشير إلى قريب أو بعيد",
+          english: "Demonstrative isms (أسماء الإشارة) point to near (للقريب) or far (للبعيد) things. They are all mabni (indeclinable) EXCEPT the duals, which change between raf' and nasb/jarr.",
+          examples: [
+            { ar: "هَذَا (S/M near) / هَذِهِ (S/F near)", en: "this (masc.) / this (fem.)" },
+            { ar: "ذَلِكَ (S/M far) / تِلْكَ (S/F far)", en: "that (masc.) / that (fem.)" },
+            { ar: "هَؤُلَاءِ (P, near) / أُولَئِكَ (P, far)", en: "these / those" },
+          ],
+          rule: "Near: هَذَا (S/M), هَذِهِ (S/F), هَذَانِ/هَذَيْنِ (D/M), هَاتَانِ/هَاتَيْنِ (D/F), هَؤُلَاءِ (P). Far: ذَلِكَ (S/M), تِلْكَ (S/F), أُولَئِكَ (P). If the خبر is also مَعْرِفَة (definite), insert a pronoun separator: هَذَا هُوَ الْكِتَابُ.",
+        },
+        questions: [
+          { type: "mcq", prompt: "هَذَا is used for:", options: ["Far feminine", "Near masculine singular", "Far masculine plural", "Near feminine singular"], answer: 1, explain: "هَذَا = this (near, singular masculine). هَذِهِ = this (near, singular feminine)." },
+          { type: "mcq", prompt: "'That book' (far, S/M) in Arabic:", options: ["هَذَا الْكِتَابُ", "ذَلِكَ الْكِتَابُ", "هَؤُلَاءِ الْكِتَابُ", "تِلْكَ الْكِتَابُ"], answer: 1, explain: "ذَلِكَ = that (far, S/M): ذَلِكَ الْكِتَابُ = that book." },
+          { type: "mcq", prompt: "'These women' (near, plural) in Arabic:", options: ["هَذَا النِّسَاءُ", "تِلْكَ النِّسَاءُ", "هَؤُلَاءِ النِّسَاءُ", "ذَلِكَ النِّسَاءُ"], answer: 2, explain: "هَؤُلَاءِ = these (near, plural — used for both M and F). هَؤُلَاءِ النِّسَاءُ = these women." },
+          { type: "tap_correct", prompt: "Tap all NEAR demonstratives (للقريب):", words: [
+            { ar: "هَذَا", correct: true }, { ar: "ذَلِكَ", correct: false },
+            { ar: "هَذِهِ", correct: true }, { ar: "تِلْكَ", correct: false },
+            { ar: "هَؤُلَاءِ", correct: true }, { ar: "أُولَئِكَ", correct: false },
+          ], explain: "Near: هَذَا، هَذِهِ، هَؤُلَاءِ. Far: ذَلِكَ، تِلْكَ، أُولَئِكَ." },
+        ]
+      }
+    ]
+  },
+  {
+    id: "i4", title: "أوزان الجموع", titleEn: "Plural Patterns", icon: "ج", color: "#8A5A1A",
+    lessons: [
+      {
+        id: "i4-1", title: "الجمع السالم والمكسر", titleEn: "Sound & Broken Plurals", xp: 50,
+        theory: {
+          arabic: "الجمع إما سالم يبقى أصل الكلمة فيه، أو مكسر يتغير فيه",
+          english: "Sound plural (جمع سالم): the singular form stays intact, just suffix added. Broken plural (جمع مكسر/تكسير): the singular letter sequence BREAKS and rearranges. Most Arabic nouns use broken plurals which must be memorized.",
+          examples: [
+            { ar: "مُسْلِمٌ → مُسْلِمُونَ (sound M) / مُسْلِمَاتٌ (sound F)", en: "Muslim → Muslims (sound masc.) / (sound fem.)" },
+            { ar: "رَجُلٌ → رِجَالٌ (broken)", en: "man → men (broken plural — pattern فِعَال)" },
+            { ar: "كِتَابٌ → كُتُبٌ (broken)", en: "book → books (broken plural — pattern فُعُل)" },
+          ],
+          rule: "Sound masc. plural: add ون (raf') or ين (nasb/jarr). Sound fem. plural: remove ة, add ات. Broken plurals have common patterns (أوزان) to memorize: أَفْعَال (أقوال), فِعَال (رجال→رجال), فُعَلَاء (علماء), أَفْعِلَة (أسئلة), فُعُول (قلوب), فُعَل (غُرَف). Restricted plural (جمع قلة) = 3-10. Unrestricted (جمع كثرة) = 3+.",
+        },
+        questions: [
+          { type: "mcq", prompt: "What type of plural is رِجَالٌ (men, from رَجُلٌ)?", options: ["Sound masculine plural (جمع مذكر سالم)", "Sound feminine plural", "Broken plural (جمع تكسير)", "Dual"], answer: 2, explain: "رِجَالٌ is a broken plural — the letter sequence of رَجُل breaks and reforms as رِجَال (pattern: فِعَال)." },
+          { type: "mcq", prompt: "The sound masculine plural of مُسْلِمٌ in raf' case:", options: ["مُسْلِمَاتٌ", "مُسْلِمِينَ", "مُسْلِمُونَ", "مُسَلِّمٌ"], answer: 2, explain: "مُسْلِمُونَ = Muslims (sound masc. plural, raf'). In nasb/jarr: مُسْلِمِينَ." },
+          { type: "mcq", prompt: "To form the sound feminine plural of مُدَرِّسَةٌ (female teacher):", options: ["مُدَرِّسُونَ", "مُدَرِّسِين", "مُدَرِّسَاتٌ (remove ة, add ات)", "مَدَارِسُ"], answer: 2, explain: "Remove ة, add ات: مُدَرِّسَةٌ → مُدَرِّسَاتٌ (female teachers, sound feminine plural)." },
+          { type: "tap_correct", prompt: "Tap all BROKEN plurals (جمع تكسير):", words: [
+            { ar: "كُتُبٌ", correct: true }, { ar: "مُسْلِمُونَ", correct: false },
+            { ar: "عُلَمَاءُ", correct: true }, { ar: "مُدَرِّسَاتٌ", correct: false },
+            { ar: "رِجَالٌ", correct: true }, { ar: "طَالِبُونَ", correct: false },
+            { ar: "قُلُوبٌ", correct: true },
+          ], explain: "Broken plurals: كُتُب (books), عُلَماء (scholars), رِجال (men), قُلوب (hearts) — the singular letter pattern breaks." },
+          { type: "mcq", prompt: "جَمْع القِلَّة (restricted plural) denotes:", options: ["More than 10", "3 to 10", "Exactly 2", "100+"], answer: 1, explain: "جمع القلة = 3 to 10. جمع الكثرة = 3 and above. Some plurals are specifically for small numbers (e.g. أَفْعُل, أَفْعَال, أَفْعِلَة, فِعْلَة)." },
+        ]
+      }
+    ]
+  },
+  {
+    id: "i5", title: "الحال والتمييز", titleEn: "Haal & Tamyeez", icon: "ح", color: "#1A5A3A",
+    lessons: [
+      {
+        id: "i5-1", title: "الحال", titleEn: "Haal — State / Condition", xp: 45,
+        theory: {
+          arabic: "الحال اسم منصوب يبيّن هيئة صاحبه وقت وقوع الفعل",
+          english: "Haal (حال) is a mansob noun that describes the CONDITION or STATE of the فاعل or مفعول at the time the action occurs. It answers: 'In what state/manner?' It is always indefinite (نكرة) and always منصوب.",
+          examples: [
+            { ar: "جَاءَ زَيْدٌ رَاكِبًا", en: "Zayd came while riding (riding = حال of زيد)" },
+            { ar: "رَأَيْتُ زَيْدًا نَائِمًا", en: "I saw Zayd while he was sleeping (نائمًا = حال)" },
+            { ar: "كَلَّمْتُهُ جَالِسَيْنِ", en: "I spoke to him while both of us were sitting" },
+          ],
+          rule: "Rules for حال: (1) Always منصوب (fathah). (2) Generally indefinite (نكرة). (3) The one whose condition is described (ذو الحال) is generally definite (مَعرِفة). (4) If ذو الحال is نكرة, حال comes before it. (5) حال can be a sentence — if nominal sentence, add واو; if past-tense verbal, add قَد before it.",
+        },
+        questions: [
+          { type: "mcq", prompt: "In 'جَاءَ زَيْدٌ رَاكِبًا', what is رَاكِبًا?", options: ["مفعول به", "فاعل", "حال منصوب", "خبر"], answer: 2, explain: "رَاكِبًا = حال — it describes the state of زَيْدٌ (ذو الحال) when he came. It takes fathah (ً)." },
+          { type: "mcq", prompt: "The حال is typically:", options: ["مَعرِفة (definite)", "نكرة (indefinite) + منصوب", "Always مرفوع", "Only a noun, never a sentence"], answer: 1, explain: "حال is typically نكرة (indefinite) and منصوب: رَاكِبًا، نَائِمًا، جَالِسًا." },
+          { type: "mcq", prompt: "If ذو الحال (the person in the state) is indefinite (نكرة), where does حال go?", options: ["After it, as usual", "Before it: جَاءَ رَاكِبًا رَجُلٌ", "It becomes مرفوع", "It disappears"], answer: 1, explain: "If ذو الحال is نكرة, حال comes BEFORE it: جَاءَنِي رَاكِبًا رَجُلٌ = A man came to me while riding." },
+          { type: "mcq", prompt: "When حال is a nominal sentence (جملة اسمية), you must add:", options: ["قَدْ before it", "واو before it (واو الحال)", "ال to it", "Nothing"], answer: 1, explain: "Nominal sentence حال requires واو الحال: جَاءَ زَيْدٌ وَهُوَ رَاكِبٌ = Zayd came while he was riding." },
+        ]
+      },
+      {
+        id: "i5-2", title: "المفعول المطلق", titleEn: "Maf'ool Mutlaq", xp: 45,
+        theory: {
+          arabic: "المفعول المطلق مصدر من لفظ الفعل يؤكده أو يبيّن نوعه أو عدده",
+          english: "Maf'ool mutlaq (مفعول مطلق) is the masdar (verbal noun) of the same root as the governing verb. It is منصوب and is used for: (1) Emphasis (تأكيد), (2) Describing the type of action (بيان النوع), or (3) Stating how many times (بيان العدد).",
+          examples: [
+            { ar: "ضَرَبْتُهُ ضَرْبًا (تأكيد)", en: "I hit him a hitting (emphasis)" },
+            { ar: "جَلَسَ جِلْسَةَ الْقَارِئ (نوع)", en: "He sat like a reader sits (type)" },
+            { ar: "ضَرَبْتُهُ ضَرْبَتَيْنِ (عدد)", en: "I hit him twice (number)" },
+          ],
+          rule: "The masdar used as مفعول مطلق shares the same root (جذر) as the verb. It always gets nasb (فتحة). Sometimes the verb is dropped and only the مفعول مطلق or its adjective (صفة) remains: خَيْرَ مَقْدَمٍ (originally: قَدِمْتَ قُدُومًا خَيْرَ مَقْدَمٍ).",
+        },
+        questions: [
+          { type: "mcq", prompt: "In 'ضَرَبْتُهُ ضَرْبًا', what is ضَرْبًا?", options: ["فاعل", "مفعول به", "مفعول مطلق (same root, emphasis)", "حال"], answer: 2, explain: "ضَرْبًا is مفعول مطلق — masdar of ضَرَبَ, used for emphasis (تأكيد). Both share root ض-ر-ب." },
+          { type: "mcq", prompt: "The 3 uses of مفعول مطلق are:", options: ["Subject, object, state", "Emphasis, type of action, number of times", "Definiteness, gender, number", "Past, present, future"], answer: 1, explain: "مفعول مطلق is used for: (1) تأكيد (emphasis: ضَرَبَ ضَرْبًا), (2) بيان النوع (type: جَلَسَ جِلْسَةَ العالِم), (3) بيان العدد (times: ضَرَبَ ضَرْبَتَيْن)." },
+          { type: "mcq", prompt: "مفعول مطلق is always:", options: ["مرفوع", "مجرور", "منصوب", "مجزوم"], answer: 2, explain: "مفعول مطلق is always منصوب (fathah/ً) — it is a type of مفعول." },
+          { type: "tap_correct", prompt: "Tap all مفعول مطلق examples:", words: [
+            { ar: "ضَرَبْتُهُ ضَرْبًا", correct: true }, { ar: "جَاءَ زَيْدٌ", correct: false },
+            { ar: "جَلَسَ جِلْسَةَ الْعَالِمِ", correct: true }, { ar: "رَأَيْتُ رَجُلًا", correct: false },
+            { ar: "ضَرَبَ ضَرْبَتَيْنِ", correct: true },
+          ], explain: "مفعول مطلق: ضَرْبًا (from ضَرَبَ), جِلْسَةَ (from جَلَسَ), ضَرْبَتَيْن (from ضَرَبَ) — all same root as verb." },
+        ]
+      }
+    ]
+  },
+  {
+    id: "i6", title: "الظرف والنسبة", titleEn: "Adverbs & Relative Adjective", icon: "ظ", color: "#4A1A6B",
+    lessons: [
+      {
+        id: "i6-1", title: "ظرف الزمان والمكان", titleEn: "Adverbs of Time & Place", xp: 40,
+        theory: {
+          arabic: "الظرف اسم منصوب يدل على زمان الفعل أو مكانه",
+          english: "Zarf (ظرف) / Maf'ool feeh (مفعول فيه) is a mansob noun indicating the TIME or PLACE of an action. It is a type of مفعول and always منصوب. Zarfs are of two types: limited (محدود) and unlimited (مبهم).",
+          examples: [
+            { ar: "سَافَرْتُ شَهْرًا (محدود زمان)", en: "I travelled for a month (limited time)" },
+            { ar: "صَلَّيْتُ فِي الْمَسْجِدِ (محدود مكان)", en: "I prayed in the mosque (limited place — uses فِي)" },
+            { ar: "جَلَسْتُ أَمَامَهُ (مبهم مكان)", en: "I sat in front of him (unlimited place — no فِي needed)" },
+          ],
+          rule: "Limited (محدود) zarfs: the preposition فِي is stated: فِي الْمَسْجِدِ. Unlimited (مبهم) zarfs: فِي is implied/hidden — words like أَمَامَ، خَلْفَ، فَوْقَ، تَحْتَ، عِنْدَ، حَيْثُ. These take mansob without فِي being written. Both limited and unlimited are منصوب.",
+        },
+        questions: [
+          { type: "mcq", prompt: "In 'سَافَرْتُ شَهْرًا', شَهْرًا is:", options: ["فاعل", "مفعول به", "ظرف زمان منصوب", "حال"], answer: 2, explain: "شَهْرًا = ظرف زمان (adverb of time) — how long the travel lasted. It is منصوب (two fathahs ً)." },
+          { type: "mcq", prompt: "Unlimited (مبهم) place zarfs like أَمَامَ، خَلْفَ:", options: ["Need فِي written out", "Use فِي implied (hidden) — written without فِي", "Are مرفوع", "Are مجرور"], answer: 1, explain: "Unlimited zarfs don't need فِي written — it's implied: جَلَسْتُ أَمَامَهُ = I sat in front of him (فِي is hidden)." },
+          { type: "tap_correct", prompt: "Tap all ZARF (ظرف) words:", words: [
+            { ar: "يَوْمًا", correct: true }, { ar: "زَيْدٌ", correct: false },
+            { ar: "أَمَامَهُ", correct: true }, { ar: "الْكِتَابَ", correct: false },
+            { ar: "شَهْرًا", correct: true }, { ar: "مُسْلِمٌ", correct: false },
+            { ar: "خَلْفَهُ", correct: true },
+          ], explain: "Zarfs: يَوْمًا (a day), أَمَامَهُ (in front of him), شَهْرًا (a month), خَلْفَهُ (behind him) — all منصوب." },
+        ]
+      },
+      {
+        id: "i6-2", title: "الاسم المنسوب", titleEn: "Relative Adjective (Nisba)", xp: 35,
+        theory: {
+          arabic: "الاسم المنسوب هو اسم تُضاف إليه ياء مشددة للنسبة",
+          english: "The relative adjective (اسم منسوب) is formed by adding a shaddah-ياء (ـيّ/ـِيَّة) to the end of a noun to mean 'of/related to/from'. It follows the same agreement rules as any adjective.",
+          examples: [
+            { ar: "مِصْرٌ → مِصْرِيٌّ", en: "Egypt → Egyptian" },
+            { ar: "عَرَبٌ → عَرَبِيٌّ", en: "Arab → Arabic/Arabian" },
+            { ar: "إِسْلَامٌ → إِسْلَامِيٌّ", en: "Islam → Islamic" },
+          ],
+          rule: "Formation: add ـِيّ (with shaddah) to the noun. For nouns ending in ة, remove the ة first: مَدِينَةٌ → مَدِينِيٌّ. For مقصور (ending ى), change ى to و first: مُصْطَفَى → مُصْطَفَوِيٌّ. For feminine nisba: add ة to the nisba → مِصْرِيَّةٌ.",
+        },
+        questions: [
+          { type: "mcq", prompt: "The nisba (relative adjective) of عَرَبٌ (Arab) is:", options: ["عَرَبِيٌّ", "عَرَبٌ", "عَرَبَةٌ", "أَعْرَابٌ"], answer: 0, explain: "Add ـِيّ: عَرَبٌ → عَرَبِيٌّ (Arabic/Arabian). With shaddah on the ي." },
+          { type: "mcq", prompt: "The feminine form of مِصْرِيٌّ (Egyptian M) is:", options: ["مِصْرِيٌّ", "مِصْرِيَّةٌ", "مِصْرَاءُ", "مِصْرِيَانِ"], answer: 1, explain: "Add ة to the nisba for feminine: مِصْرِيٌّ → مِصْرِيَّةٌ (Egyptian F)." },
+          { type: "mcq", prompt: "To form nisba from مَدِينَةٌ (city), you first:", options: ["Add ي directly", "Remove ة, then add ـِيّ → مَدِينِيٌّ", "Double the last letter", "Add ال"], answer: 1, explain: "Nouns ending in ة: remove ة first, then add ـِيّ: مَدِينَةٌ → مَدِينِيٌّ (from the city / urban)." },
+          { type: "tap_correct", prompt: "Tap all correctly formed NISBA adjectives:", words: [
+            { ar: "عَرَبِيٌّ", correct: true }, { ar: "عَرَبٌ", correct: false },
+            { ar: "إِسْلَامِيٌّ", correct: true }, { ar: "إِسْلَامٌ", correct: false },
+            { ar: "مِصْرِيَّةٌ", correct: true }, { ar: "مِصْرٌ", correct: false },
+          ], explain: "Nisba adjectives end in ـِيّ (M) or ـِيَّة (F) with shaddah on the ي." },
+        ]
+      }
+    ]
+  },
+];
+
+const VOCAB_CARDS = [
+  // Nouns — Beginner
+  {ar:"رَجُلٌ",en:"a man",cat:"Nouns",lvl:"beginner"},
+  {ar:"امْرَأَةٌ",en:"a woman",cat:"Nouns",lvl:"beginner"},
+  {ar:"وَلَدٌ",en:"a boy",cat:"Nouns",lvl:"beginner"},
+  {ar:"بِنْتٌ",en:"a girl",cat:"Nouns",lvl:"beginner"},
+  {ar:"أَبٌ",en:"a father",cat:"Nouns",lvl:"beginner"},
+  {ar:"أُمٌّ",en:"a mother",cat:"Nouns",lvl:"beginner"},
+  {ar:"بَيْتٌ",en:"a house",cat:"Nouns",lvl:"beginner"},
+  {ar:"دَارٌ",en:"a home / abode",cat:"Nouns",lvl:"beginner"},
+  {ar:"كِتَابٌ",en:"a book",cat:"Nouns",lvl:"beginner"},
+  {ar:"قَلَمٌ",en:"a pen",cat:"Nouns",lvl:"beginner"},
+  {ar:"بَابٌ",en:"a door",cat:"Nouns",lvl:"beginner"},
+  {ar:"مَدْرَسَةٌ",en:"a school",cat:"Nouns",lvl:"beginner"},
+  {ar:"مَسْجِدٌ",en:"a mosque",cat:"Nouns",lvl:"beginner"},
+  {ar:"كُرْسِيٌّ",en:"a chair",cat:"Nouns",lvl:"beginner"},
+  {ar:"شَمْسٌ",en:"the sun",cat:"Nouns",lvl:"beginner"},
+  {ar:"مَاءٌ",en:"water",cat:"Nouns",lvl:"beginner"},
+  {ar:"ذَهَبٌ",en:"gold",cat:"Nouns",lvl:"beginner"},
+  {ar:"خَاتَمٌ",en:"a ring",cat:"Nouns",lvl:"beginner"},
+  {ar:"سُوقٌ",en:"a market",cat:"Nouns",lvl:"beginner"},
+  {ar:"طَالِبٌ",en:"a student",cat:"Nouns",lvl:"beginner"},
+  {ar:"مُعَلِّمٌ",en:"a teacher (m)",cat:"Nouns",lvl:"beginner"},
+  {ar:"قَلْبٌ",en:"a heart",cat:"Nouns",lvl:"beginner"},
+  // Adjectives — Beginner
+  {ar:"عَالِمٌ",en:"knowledgeable",cat:"Adjectives",lvl:"beginner"},
+  {ar:"صَالِحٌ",en:"pious / righteous",cat:"Adjectives",lvl:"beginner"},
+  {ar:"قَوِيٌّ",en:"strong",cat:"Adjectives",lvl:"beginner"},
+  {ar:"صَادِقٌ",en:"truthful / honest",cat:"Adjectives",lvl:"beginner"},
+  {ar:"عَذْبٌ",en:"sweet (of water)",cat:"Adjectives",lvl:"beginner"},
+  {ar:"ذَكِيٌّ",en:"intelligent / clever",cat:"Adjectives",lvl:"beginner"},
+  {ar:"كَرِيمٌ",en:"generous",cat:"Adjectives",lvl:"beginner"},
+  {ar:"جَمِيلٌ",en:"beautiful",cat:"Adjectives",lvl:"beginner"},
+  {ar:"كَبِيرٌ",en:"big / old",cat:"Adjectives",lvl:"beginner"},
+  {ar:"صَغِيرٌ",en:"small / young",cat:"Adjectives",lvl:"beginner"},
+  // Verbs — Beginner (past tense)
+  {ar:"نَصَرَ",en:"he helped / supported",cat:"Verbs",lvl:"beginner"},
+  {ar:"فَتَحَ",en:"he opened",cat:"Verbs",lvl:"beginner"},
+  {ar:"كَتَبَ",en:"he wrote",cat:"Verbs",lvl:"beginner"},
+  {ar:"ذَهَبَ",en:"he went",cat:"Verbs",lvl:"beginner"},
+  {ar:"جَلَسَ",en:"he sat",cat:"Verbs",lvl:"beginner"},
+  {ar:"ضَرَبَ",en:"he hit / struck",cat:"Verbs",lvl:"beginner"},
+  {ar:"سَمِعَ",en:"he heard / listened",cat:"Verbs",lvl:"beginner"},
+  {ar:"رَجَعَ",en:"he returned",cat:"Verbs",lvl:"beginner"},
+  {ar:"قَرَأَ",en:"he read",cat:"Verbs",lvl:"beginner"},
+  {ar:"أَكَلَ",en:"he ate",cat:"Verbs",lvl:"beginner"},
+  {ar:"أَمَرَ",en:"he commanded",cat:"Verbs",lvl:"beginner"},
+  // Pronouns — Beginner
+  {ar:"هُوَ",en:"he",cat:"Pronouns",lvl:"beginner"},
+  {ar:"هِيَ",en:"she",cat:"Pronouns",lvl:"beginner"},
+  {ar:"أَنَا",en:"I",cat:"Pronouns",lvl:"beginner"},
+  {ar:"نَحْنُ",en:"we",cat:"Pronouns",lvl:"beginner"},
+  {ar:"أَنْتَ",en:"you (m.s.)",cat:"Pronouns",lvl:"beginner"},
+  {ar:"أَنْتِ",en:"you (f.s.)",cat:"Pronouns",lvl:"beginner"},
+  {ar:"هُمْ",en:"they (m.pl.)",cat:"Pronouns",lvl:"beginner"},
+  {ar:"هُنَّ",en:"they (f.pl.)",cat:"Pronouns",lvl:"beginner"},
+  // Prepositions — Beginner
+  {ar:"فِي",en:"in / regarding",cat:"Prepositions",lvl:"beginner"},
+  {ar:"مِنْ",en:"from",cat:"Prepositions",lvl:"beginner"},
+  {ar:"إِلَى",en:"to / towards",cat:"Prepositions",lvl:"beginner"},
+  {ar:"عَلَى",en:"on / upon",cat:"Prepositions",lvl:"beginner"},
+  {ar:"لِ",en:"for / belonging to",cat:"Prepositions",lvl:"beginner"},
+  {ar:"بِ",en:"with / by (instrument)",cat:"Prepositions",lvl:"beginner"},
+  {ar:"عَنْ",en:"about / from",cat:"Prepositions",lvl:"beginner"},
+  {ar:"كَ",en:"like / as",cat:"Prepositions",lvl:"beginner"},
+  {ar:"مَعَ",en:"with (together)",cat:"Prepositions",lvl:"beginner"},
+  // Grammar Terms — Intermediate
+  {ar:"مُعرَب",en:"declinable (ending changes with role)",cat:"Grammar",lvl:"intermediate"},
+  {ar:"مَبنِي",en:"indeclinable (ending is fixed)",cat:"Grammar",lvl:"intermediate"},
+  {ar:"فاعِل",en:"doer / subject of the verb",cat:"Grammar",lvl:"intermediate"},
+  {ar:"مَفعُول بِه",en:"direct object",cat:"Grammar",lvl:"intermediate"},
+  {ar:"حَال",en:"state / condition (mansob)",cat:"Grammar",lvl:"intermediate"},
+  {ar:"مَصدَر",en:"verbal noun / infinitive",cat:"Grammar",lvl:"intermediate"},
+  {ar:"نائب الفاعل",en:"passive subject (substitute doer)",cat:"Grammar",lvl:"intermediate"},
+  {ar:"ظَرف",en:"adverb of time or place",cat:"Grammar",lvl:"intermediate"},
+  {ar:"تَمييز",en:"specification / tamyeez (mansob)",cat:"Grammar",lvl:"intermediate"},
+  {ar:"مَفعُول مُطلَق",en:"cognate object — same root as verb",cat:"Grammar",lvl:"intermediate"},
+  // Demonstratives — Intermediate
+  {ar:"هَذَا",en:"this (m.s. — near)",cat:"Demonstratives",lvl:"intermediate"},
+  {ar:"هَذِهِ",en:"this (f.s. — near)",cat:"Demonstratives",lvl:"intermediate"},
+  {ar:"ذَلِكَ",en:"that (m.s. — far)",cat:"Demonstratives",lvl:"intermediate"},
+  {ar:"تِلْكَ",en:"that (f.s. — far)",cat:"Demonstratives",lvl:"intermediate"},
+  {ar:"هَؤُلَاءِ",en:"these (pl. — near)",cat:"Demonstratives",lvl:"intermediate"},
+  {ar:"أُولَئِكَ",en:"those (pl. — far)",cat:"Demonstratives",lvl:"intermediate"},
+  // Relative Pronouns — Intermediate
+  {ar:"الَّذِي",en:"who / that (m.s.)",cat:"Rel. Pronouns",lvl:"intermediate"},
+  {ar:"الَّتِي",en:"who / that (f.s.)",cat:"Rel. Pronouns",lvl:"intermediate"},
+  {ar:"الَّذِينَ",en:"who / that (m.pl.)",cat:"Rel. Pronouns",lvl:"intermediate"},
+  // Broken Plurals — Intermediate
+  {ar:"رِجَالٌ",en:"men (broken pl. of رَجُل)",cat:"Plurals",lvl:"intermediate"},
+  {ar:"كُتُبٌ",en:"books (broken pl. of كِتَاب)",cat:"Plurals",lvl:"intermediate"},
+  {ar:"عُلَمَاءُ",en:"scholars (broken pl. of عَالِم)",cat:"Plurals",lvl:"intermediate"},
+  {ar:"قُلُوبٌ",en:"hearts (broken pl. of قَلْب)",cat:"Plurals",lvl:"intermediate"},
+  {ar:"بُيُوتٌ",en:"houses (broken pl. of بَيْت)",cat:"Plurals",lvl:"intermediate"},
+  {ar:"مُسْلِمُونَ",en:"Muslims (sound m.pl.)",cat:"Plurals",lvl:"intermediate"},
+  {ar:"مُسْلِمَاتٌ",en:"Muslim women (sound f.pl.)",cat:"Plurals",lvl:"intermediate"},
+  // Nisba — Intermediate
+  {ar:"عَرَبِيٌّ",en:"Arabic / Arabian",cat:"Nisba",lvl:"intermediate"},
+  {ar:"مِصْرِيٌّ",en:"Egyptian",cat:"Nisba",lvl:"intermediate"},
+  {ar:"إِسْلَامِيٌّ",en:"Islamic",cat:"Nisba",lvl:"intermediate"},
+  {ar:"مَدِينِيٌّ",en:"urban / from the city",cat:"Nisba",lvl:"intermediate"},
+];
+
+const READING_PASSAGES = [
+  {
+    id:"r1",title:"الطَّالِبُ الْمُجْتَهِدُ",titleEn:"The Diligent Student",lvl:"beginner",
+    fullText:"الطَّالِبُ مُجْتَهِدٌ. يَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ. يَقْرَأُ الْكِتَابَ وَيَكْتُبُ الدَّرْسَ.",
+    translation:"The student is diligent. He goes to school every day. He reads the book and writes the lesson.",
+    diacritics:[
+      {plain:"الطالب",opts:["الطَّالِبُ","الطَّالِبِ","الطَّالِبَ","طَالِبٌ"],ans:0,exp:"الطَّالِبُ is مبتدأ → مرفوع, single dammah (definite)."},
+      {plain:"مجتهد",opts:["مُجْتَهِدٌ","مُجْتَهِدَ","مُجْتَهِدِ","مُجْتَهِدُ"],ans:0,exp:"مُجْتَهِدٌ is خبر → مرفوع indefinite, two dammahs."},
+      {plain:"المدرسة",opts:["الْمَدْرَسَةُ","الْمَدْرَسَةِ","الْمَدْرَسَةَ","الْمَدْرَسَةً"],ans:1,exp:"الْمَدْرَسَةِ follows إِلَى → مجرور, kasrah."},
+    ],
+    transl_ex:[
+      {ar:"الطَّالِبُ مُجْتَهِدٌ",opts:["The student is lazy","The teacher is diligent","The student is diligent","A student is writing"],ans:2},
+      {ar:"يَذْهَبُ إِلَى الْمَدْرَسَةِ",opts:["He came from school","He goes to school","She goes to the mosque","He opens the door"],ans:1},
+      {ar:"يَقْرَأُ الْكِتَابَ",opts:["He writes the book","She reads the pen","He reads the book","He opens the book"],ans:2},
+    ]
+  },
+  {
+    id:"r2",title:"الْأُسْرَةُ الْكَرِيمَةُ",titleEn:"The Generous Family",lvl:"beginner",
+    fullText:"هَذِهِ أُسْرَةٌ كَرِيمَةٌ. الْأَبُ مُعَلِّمٌ وَالْأُمُّ طَبِيبَةٌ. لَهُمْ وَلَدَانِ وَبِنْتٌ وَاحِدَةٌ.",
+    translation:"This is a generous family. The father is a teacher and the mother is a doctor. They have two boys and one girl.",
+    diacritics:[
+      {plain:"أسرة",opts:["أُسْرَةٌ","أُسْرَةَ","أُسْرَةِ","أُسْرَةُ"],ans:0,exp:"أُسْرَةٌ is خبر of هذه → indefinite مرفوع, two dammahs."},
+      {plain:"الأب",opts:["الأَبُ","الأَبِ","الأَبَ","الأَبٌ"],ans:0,exp:"الأَبُ is مبتدأ → definite مرفوع, single dammah."},
+      {plain:"ولدان",opts:["وَلَدَانِ","وَلَدَيْنِ","وَلَدَانَ","وَلَدُونَ"],ans:0,exp:"وَلَدَانِ is dual nominative مرفوع → ان ending."},
+    ],
+    transl_ex:[
+      {ar:"هَذِهِ أُسْرَةٌ كَرِيمَةٌ",opts:["That family is generous","This is a generous family","These are generous families","The family is small"],ans:1},
+      {ar:"الْأَبُ مُعَلِّمٌ",opts:["The mother is a teacher","The father is a student","The father is a teacher","A man is teaching"],ans:2},
+      {ar:"لَهُمْ وَلَدَانِ",opts:["He has one boy","They have two boys","They have two girls","She has two sons"],ans:1},
+    ]
+  },
+  {
+    id:"r3",title:"فِي الْمَسْجِدِ",titleEn:"At the Mosque",lvl:"beginner",
+    fullText:"ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ. جَلَسَ مَعَ الْعُلَمَاءِ وَسَمِعَ الدَّرْسَ. رَجَعَ إِلَى بَيْتِهِ سَعِيدًا.",
+    translation:"Zayd went to the mosque. He sat with the scholars and listened to the lesson. He returned to his house happily.",
+    diacritics:[
+      {plain:"زيد",opts:["زَيْدٌ","زَيْدًا","زَيْدٍ","زَيْدُ"],ans:0,exp:"زَيْدٌ is فاعل of ذَهَبَ → مرفوع, two dammahs."},
+      {plain:"المسجد",opts:["الْمَسْجِدُ","الْمَسْجِدِ","الْمَسْجِدَ","الْمَسْجِدٌ"],ans:1,exp:"الْمَسْجِدِ follows إِلَى → مجرور, kasrah."},
+      {plain:"سعيدا",opts:["سَعِيدٌ","سَعِيدًا","سَعِيدِ","سَعِيدُ"],ans:1,exp:"سَعِيدًا is حال (state) → منصوب, two fathahs."},
+    ],
+    transl_ex:[
+      {ar:"ذَهَبَ زَيْدٌ إِلَى الْمَسْجِدِ",opts:["Zayd came from the mosque","Zayd went to the mosque","Zayd sat in the mosque","Zayd opened the mosque"],ans:1},
+      {ar:"سَمِعَ الدَّرْسَ",opts:["He wrote the lesson","He read the lesson","He listened to the lesson","He forgot the lesson"],ans:2},
+      {ar:"رَجَعَ إِلَى بَيْتِهِ سَعِيدًا",opts:["He went to his house sad","He stayed at his house happily","He returned to his house happily","He returned from his house"],ans:2},
+    ]
+  },
+  {
+    id:"r4",title:"الطُّلَّابُ الْمُجْتَهِدُونَ",titleEn:"The Diligent Students",lvl:"intermediate",
+    fullText:"جَاءَ الطُّلَّابُ الَّذِينَ نَجَحُوا فِي الامْتِحَانِ. كَانُوا يَدْرُسُونَ دِرَاسَةً مُتَوَاصِلَةً. نَالُوا جَوَائِزَهُمْ فَرِحِينَ.",
+    translation:"The students who passed the exam came. They were studying continuously. They received their prizes happily.",
+    diacritics:[
+      {plain:"الطلاب",opts:["الطُّلَّابُ","الطُّلَّابَ","الطُّلَّابِ","الطُّلَّابٌ"],ans:0,exp:"الطُّلَّابُ is فاعل of جَاءَ → مرفوع, single dammah (definite)."},
+      {plain:"دراسة",opts:["دِرَاسَةٌ","دِرَاسَةً","دِرَاسَةِ","دِرَاسَةُ"],ans:1,exp:"دِرَاسَةً is مفعول مطلق (cognate of يَدْرُسُون) → منصوب, two fathahs."},
+      {plain:"فرحين",opts:["فَرِحُونَ","فَرِحِينَ","فَرِحًا","فَرِحٌ"],ans:1,exp:"فَرِحِينَ is حال منصوب (pl.) → sound m.pl. in nasb uses ين."},
+    ],
+    transl_ex:[
+      {ar:"الطُّلَّابُ الَّذِينَ نَجَحُوا",opts:["The students who failed","The teachers who studied","The students who passed","The students who came"],ans:2},
+      {ar:"يَدْرُسُونَ دِرَاسَةً مُتَوَاصِلَةً",opts:["They study occasionally","They were studying continuously","They studied once","They will study tomorrow"],ans:1},
+      {ar:"نَالُوا جَوَائِزَهُمْ",opts:["They lost their prizes","They gave prizes","They received their prizes","They bought prizes"],ans:2},
+    ]
+  },
+  {
+    id:"r5",title:"وَصْفُ الرِّحْلَةِ",titleEn:"Description of the Journey",lvl:"intermediate",
+    fullText:"سَافَرَ التَّاجِرُ سَفَرًا طَوِيلًا. مَرَّ بِمُدُنٍ كَثِيرَةٍ وَرَأَى أَقْوَامًا مُخْتَلِفِينَ. رَجَعَ إِلَى وَطَنِهِ حَامِلًا تَجَارِبَ نَفِيسَةً.",
+    translation:"The merchant travelled a long journey. He passed through many cities and saw different peoples. He returned to his homeland carrying precious experiences.",
+    diacritics:[
+      {plain:"التاجر",opts:["التَّاجِرُ","التَّاجِرَ","التَّاجِرِ","التَّاجِرٌ"],ans:0,exp:"التَّاجِرُ is فاعل of سَافَرَ → مرفوع, single dammah (definite)."},
+      {plain:"سفرا",opts:["سَفَرٌ","سَفَرًا","سَفَرِ","سَفَرُ"],ans:1,exp:"سَفَرًا is مفعول مطلق (same root as سَافَرَ) → منصوب, two fathahs."},
+      {plain:"مدن",opts:["مُدُنٌ","مُدُنَ","مُدُنٍ","مُدُنُ"],ans:2,exp:"مُدُنٍ follows بِ → مجرور, two kasrahs (indefinite broken pl.)."},
+    ],
+    transl_ex:[
+      {ar:"سَافَرَ التَّاجِرُ سَفَرًا طَوِيلًا",opts:["The merchant made a short trip","The traveller sailed the sea","The merchant travelled a long journey","The merchant walked to market"],ans:2},
+      {ar:"رَأَى أَقْوَامًا مُخْتَلِفِينَ",opts:["He heard different people","He saw different peoples","He met scholars","He read different books"],ans:1},
+      {ar:"حَامِلًا تَجَارِبَ نَفِيسَةً",opts:["Carrying precious goods","Carrying precious experiences","Losing precious things","Bringing expensive gifts"],ans:1},
+    ]
+  },
+];
+
 const HEARTS = 3;
 
 function XPBar({ xp, level }) {
@@ -332,6 +776,266 @@ function GeoBg() {
     <svg style={{position:"fixed",inset:0,width:"100%",height:"100%",opacity:0.035,pointerEvents:"none",zIndex:0}} viewBox="0 0 800 700">
       {[...Array(7)].map((_,r)=>[...Array(9)].map((_,c)=><polygon key={`${r}-${c}`} points={`${c*100+50},${r*100} ${c*100+100},${r*100+50} ${c*100+50},${r*100+100} ${c*100},${r*100+50}`} fill="none" stroke="#C8860A" strokeWidth="1"/>))}
     </svg>
+  );
+}
+
+// ── NAV TABS ──────────────────────────────────────────────────
+function NavTabs({ tab, setTab }) {
+  const tabs=[{k:"lessons",icon:"📚",label:"Lessons"},{k:"vocab",icon:"🃏",label:"Vocab"},{k:"practice",icon:"🔄",label:"Practice"},{k:"reading",icon:"📖",label:"Reading"}];
+  return (
+    <div style={{display:"flex",borderRadius:14,overflow:"hidden",border:"1px solid rgba(200,134,10,0.25)",marginBottom:18}}>
+      {tabs.map((t,i)=>(
+        <button key={t.k} onClick={()=>setTab(t.k)} style={{flex:1,padding:"10px 4px",border:"none",borderRight:i<3?"1px solid rgba(200,134,10,0.15)":"none",background:tab===t.k?"rgba(200,134,10,0.22)":"rgba(255,255,255,0.03)",color:tab===t.k?"#F5D878":"rgba(240,230,200,0.4)",cursor:"pointer",fontSize:10,fontWeight:tab===t.k?700:400,transition:"all 0.2s"}}>
+          <div style={{fontSize:17}}>{t.icon}</div>
+          <div style={{marginTop:2}}>{t.label}</div>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ── FLASHCARD SCREEN ──────────────────────────────────────────
+function FlashcardScreen() {
+  const [lvl,setLvl]=useState("all");
+  const [cat,setCat]=useState("All");
+  const [idx,setIdx]=useState(0);
+  const [flipped,setFlipped]=useState(false);
+  const [mastered,setMastered]=useState(new Set());
+
+  const allCats=["All",...new Set(VOCAB_CARDS.map(c=>c.cat))];
+  const deck=VOCAB_CARDS.filter(c=>(lvl==="all"||c.lvl===lvl)&&(cat==="All"||c.cat===cat));
+  const remaining=deck.filter(c=>!mastered.has(c.ar));
+
+  if(deck.length===0) return <div style={{textAlign:"center",padding:40,color:"#C8A85A"}}>No cards match this filter.</div>;
+
+  if(remaining.length===0) return (
+    <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:20,padding:"40px 0"}}>
+      <div style={{fontSize:60}}>🎉</div>
+      <h2 style={{color:"#F5D878",fontFamily:"Georgia,serif",margin:0}}>All Mastered!</h2>
+      <p style={{color:"#C8A85A",margin:0}}>{mastered.size} cards completed</p>
+      <button onClick={()=>{setMastered(new Set());setIdx(0);setFlipped(false);}} style={{background:"linear-gradient(135deg,#C8860A,#F5B942)",border:"none",borderRadius:13,padding:"14px 28px",fontSize:15,color:"#1A0F02",fontWeight:700,cursor:"pointer"}}>🔄 Start Over</button>
+    </div>
+  );
+
+  const card=remaining[idx%remaining.length];
+
+  const gotIt=()=>{setMastered(prev=>new Set([...prev,card.ar]));setFlipped(false);};
+  const again=()=>{setFlipped(false);setIdx(i=>(i+1)%remaining.length);};
+
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:14}}>
+      {/* Level filter */}
+      <div style={{display:"flex",gap:8}}>
+        {[["all","All"],["beginner","Beginner"],["intermediate","Intermediate"]].map(([k,l])=>(
+          <button key={k} onClick={()=>{setLvl(k);setIdx(0);setFlipped(false);setMastered(new Set());}} style={{flex:1,padding:"7px 4px",borderRadius:10,border:`1px solid ${lvl===k?"#C8860A":"rgba(255,255,255,0.1)"}`,background:lvl===k?"rgba(200,134,10,0.2)":"rgba(255,255,255,0.04)",color:lvl===k?"#F5D878":"rgba(240,230,200,0.45)",cursor:"pointer",fontSize:11,fontWeight:lvl===k?700:400}}>{l}</button>
+        ))}
+      </div>
+      {/* Category filter */}
+      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+        {allCats.filter(c=>lvl==="all"||VOCAB_CARDS.some(v=>v.cat===c&&(lvl==="all"||v.lvl===lvl))).map(c=>(
+          <button key={c} onClick={()=>{setCat(c);setIdx(0);setFlipped(false);}} style={{padding:"5px 10px",borderRadius:20,border:`1px solid ${cat===c?"#C8860A":"rgba(255,255,255,0.1)"}`,background:cat===c?"rgba(200,134,10,0.2)":"rgba(255,255,255,0.04)",color:cat===c?"#F5D878":"rgba(240,230,200,0.45)",cursor:"pointer",fontSize:11,fontWeight:cat===c?700:400}}>{c}</button>
+        ))}
+      </div>
+      {/* Progress */}
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <div style={{flex:1,height:6,background:"rgba(255,255,255,0.1)",borderRadius:99}}>
+          <div style={{width:`${(mastered.size/Math.max(deck.length,1))*100}%`,height:"100%",background:"linear-gradient(90deg,#64C878,#A8EDBE)",borderRadius:99,transition:"width 0.4s"}}/>
+        </div>
+        <span style={{fontSize:11,color:"#64C878",whiteSpace:"nowrap"}}>{mastered.size}/{deck.length} mastered</span>
+      </div>
+      {/* Card */}
+      <div onClick={()=>setFlipped(f=>!f)} style={{minHeight:200,background:"linear-gradient(135deg,rgba(200,134,10,0.12),rgba(26,107,90,0.08))",border:"1px solid rgba(200,134,10,0.35)",borderRadius:20,padding:"28px 22px",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:12,transition:"all 0.25s",userSelect:"none"}}>
+        {!flipped ? (
+          <>
+            <div style={{fontSize:11,color:"rgba(200,134,10,0.6)",letterSpacing:2,fontWeight:700}}>ARABIC — TAP TO REVEAL</div>
+            <div style={{fontSize:38,color:"#F5D878",fontFamily:"serif",direction:"rtl",textAlign:"center",lineHeight:1.6}}>{card.ar}</div>
+            <div style={{fontSize:11,color:"rgba(240,230,200,0.3)",marginTop:4}}>{card.cat} · {card.lvl}</div>
+          </>
+        ) : (
+          <>
+            <div style={{fontSize:11,color:"rgba(100,200,120,0.7)",letterSpacing:2,fontWeight:700}}>ENGLISH MEANING</div>
+            <div style={{fontSize:22,color:"#A8EDBE",textAlign:"center",fontWeight:600}}>{card.en}</div>
+            <div style={{fontSize:28,color:"rgba(245,216,120,0.5)",fontFamily:"serif",direction:"rtl",marginTop:6}}>{card.ar}</div>
+          </>
+        )}
+      </div>
+      {/* Action buttons (only after flip) */}
+      {flipped && (
+        <div style={{display:"flex",gap:10}}>
+          <button onClick={again} style={{flex:1,background:"rgba(220,80,80,0.15)",border:"1px solid rgba(220,80,80,0.4)",borderRadius:12,padding:"14px",fontSize:14,color:"#F4A0A0",cursor:"pointer",fontWeight:600}}>↻ Again</button>
+          <button onClick={gotIt} style={{flex:1,background:"rgba(100,200,120,0.15)",border:"1px solid rgba(100,200,120,0.4)",borderRadius:12,padding:"14px",fontSize:14,color:"#A8EDBE",cursor:"pointer",fontWeight:600}}>✓ Got it!</button>
+        </div>
+      )}
+      {!flipped && <div style={{textAlign:"center",fontSize:12,color:"rgba(240,230,200,0.3)"}}>Card {(idx%remaining.length)+1} of {remaining.length} remaining</div>}
+    </div>
+  );
+}
+
+// ── PRACTICE SCREEN (redo completed exercises) ────────────────
+function PracticeScreen({ completedB, completedI, onStart, setMode }) {
+  const allLessons=[
+    ...UNITS.flatMap(u=>u.lessons.map(l=>({...l,unitTitle:u.titleEn,color:u.color,isIntermediate:false}))),
+    ...INTERMEDIATE_UNITS.flatMap(u=>u.lessons.map(l=>({...l,unitTitle:u.titleEn,color:u.color,isIntermediate:true}))),
+  ];
+  const done=allLessons.filter(l=>(l.isIntermediate?completedI:completedB).has(l.id));
+
+  if(done.length===0) return (
+    <div style={{textAlign:"center",padding:"40px 0"}}>
+      <div style={{fontSize:50,marginBottom:12}}>📋</div>
+      <h3 style={{color:"#F5D878",fontFamily:"Georgia,serif",margin:"0 0 8px"}}>No completed exercises yet</h3>
+      <p style={{color:"#C8A85A",fontSize:13}}>Complete lessons in the Lessons tab to unlock redo mode.</p>
+    </div>
+  );
+
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:10}}>
+      <div style={{background:"rgba(200,134,10,0.08)",border:"1px solid rgba(200,134,10,0.2)",borderRadius:12,padding:"12px 16px",fontSize:13,color:"#C8A85A"}}>
+        🔄 Tap any completed lesson to practise it again — XP will not be re-awarded.
+      </div>
+      {done.map(lesson=>(
+        <button key={lesson.id} onClick={()=>{setMode(lesson.isIntermediate?"intermediate":"beginner");onStart(lesson);}} style={{width:"100%",background:`${lesson.color}15`,border:`1px solid ${lesson.color}44`,borderRadius:13,padding:"13px 16px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"space-between",textAlign:"left"}}>
+          <div>
+            <div style={{fontSize:12,color:lesson.color,fontWeight:600,marginBottom:2}}>{lesson.unitTitle} · {lesson.isIntermediate?"Intermediate":"Beginner"}</div>
+            <div style={{fontSize:14,fontWeight:600,color:"#F0E6C8"}}>{lesson.titleEn}</div>
+            <div style={{fontSize:15,color:"#C8A85A",fontFamily:"serif"}}>{lesson.title}</div>
+          </div>
+          <span style={{fontSize:22,marginLeft:8}}>▶</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ── READING LIST SCREEN ───────────────────────────────────────
+function ReadingScreen({ onSelect }) {
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:14}}>
+      <div style={{background:"rgba(26,107,90,0.12)",border:"1px solid rgba(26,107,90,0.3)",borderRadius:12,padding:"12px 16px",fontSize:13,color:"#A0E8D4"}}>
+        📖 Read each passage, then tackle the Diacritics and Translation challenges.
+      </div>
+      {READING_PASSAGES.map(p=>(
+        <button key={p.id} onClick={()=>onSelect(p)} style={{width:"100%",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:14,padding:"16px",cursor:"pointer",textAlign:"left",display:"flex",alignItems:"center",gap:14}}>
+          <div style={{width:44,height:44,borderRadius:12,background:p.lvl==="beginner"?"rgba(200,134,10,0.2)":"rgba(90,45,138,0.25)",border:`2px solid ${p.lvl==="beginner"?"#C8860A":"#8A4FBF"}55`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{p.lvl==="beginner"?"🌱":"📘"}</div>
+          <div style={{flex:1}}>
+            <div style={{fontSize:12,color:p.lvl==="beginner"?"#C8860A":"#A070D8",fontWeight:700,marginBottom:2,textTransform:"uppercase",letterSpacing:1}}>{p.lvl}</div>
+            <div style={{fontSize:16,fontWeight:600,color:"#F0E6C8"}}>{p.titleEn}</div>
+            <div style={{fontSize:18,color:"#F5D878",fontFamily:"serif",direction:"rtl",textAlign:"right",marginTop:2}}>{p.title}</div>
+          </div>
+          <span style={{fontSize:20,color:"rgba(240,230,200,0.4)"}}>›</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ── PASSAGE DETAIL SCREEN ─────────────────────────────────────
+function PassageScreen({ passage }) {
+  const [phase,setPhase]=useState("read"); // read | diacritics | translation | done
+  const [qIdx,setQIdx]=useState(0);
+  const [score,setScore]=useState(0);
+  const [dScore,setDScore]=useState(null);
+  const [tScore,setTScore]=useState(null);
+  const [sel,setSel]=useState(null);
+  const [rev,setRev]=useState(false);
+
+  const dqs=passage.diacritics;
+  const tqs=passage.transl_ex;
+
+  const nextQ=(correct)=>{
+    const ns=score+(correct?1:0);
+    if(phase==="diacritics"){
+      if(qIdx+1>=dqs.length){setDScore(ns);setPhase("translation");setQIdx(0);setScore(0);setSel(null);setRev(false);}
+      else{setScore(ns);setQIdx(i=>i+1);setSel(null);setRev(false);}
+    } else {
+      if(qIdx+1>=tqs.length){setTScore(ns);setPhase("done");}
+      else{setScore(ns);setQIdx(i=>i+1);setSel(null);setRev(false);}
+    }
+  };
+
+  const choose=(i,opts,ans)=>{
+    if(rev)return;
+    setSel(i);setRev(true);
+    setTimeout(()=>nextQ(i===ans),900);
+  };
+
+  if(phase==="read") return (
+    <div style={{display:"flex",flexDirection:"column",gap:16}}>
+      <div style={{textAlign:"center"}}>
+        <div style={{fontSize:11,color:"#C8860A",fontWeight:700,letterSpacing:2,marginBottom:4}}>READING PASSAGE</div>
+        <h2 style={{fontSize:21,color:"#F5D878",fontFamily:"Georgia,serif",margin:"0 0 4px"}}>{passage.titleEn}</h2>
+        <div style={{fontSize:19,color:"#F0E6C8",fontFamily:"serif"}}>{passage.title}</div>
+      </div>
+      <div style={{background:"rgba(200,134,10,0.08)",border:"1px solid rgba(200,134,10,0.25)",borderRadius:14,padding:20}}>
+        <div style={{fontSize:11,fontWeight:700,color:"rgba(200,134,10,0.6)",letterSpacing:1,marginBottom:10}}>ARABIC TEXT — النَّصُّ الْعَرَبِيُّ</div>
+        <div style={{fontSize:22,color:"#F5D878",fontFamily:"serif",direction:"rtl",textAlign:"right",lineHeight:2}}>{passage.fullText}</div>
+      </div>
+      <div style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:14,padding:16}}>
+        <div style={{fontSize:11,fontWeight:700,color:"#888",letterSpacing:1,marginBottom:8}}>ENGLISH TRANSLATION</div>
+        <div style={{fontSize:14,color:"#C8A85A",lineHeight:1.7}}>{passage.translation}</div>
+      </div>
+      <div style={{display:"flex",gap:10,marginTop:4}}>
+        <div style={{flex:1,background:"rgba(200,134,10,0.08)",border:"1px solid rgba(200,134,10,0.2)",borderRadius:12,padding:"12px",textAlign:"center"}}>
+          <div style={{fontSize:20,marginBottom:4}}>🔤</div>
+          <div style={{fontSize:12,color:"#C8A85A"}}>Diacritics</div>
+          <div style={{fontSize:11,color:"rgba(240,230,200,0.4)"}}>{dqs.length} questions</div>
+        </div>
+        <div style={{flex:1,background:"rgba(26,107,90,0.08)",border:"1px solid rgba(26,107,90,0.2)",borderRadius:12,padding:"12px",textAlign:"center"}}>
+          <div style={{fontSize:20,marginBottom:4}}>🌐</div>
+          <div style={{fontSize:12,color:"#A0E8D4"}}>Translation</div>
+          <div style={{fontSize:11,color:"rgba(240,230,200,0.4)"}}>{tqs.length} questions</div>
+        </div>
+      </div>
+      <button onClick={()=>{setPhase("diacritics");setQIdx(0);setScore(0);setSel(null);setRev(false);}} style={{background:"linear-gradient(135deg,#C8860A,#F5B942)",border:"none",borderRadius:13,padding:"15px",fontSize:15,color:"#1A0F02",fontWeight:700,cursor:"pointer"}}>Start Challenges →</button>
+    </div>
+  );
+
+  if(phase==="done") return (
+    <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:22,padding:"18px 0"}}>
+      <div style={{fontSize:64}}>🌟</div>
+      <h2 style={{fontSize:22,color:"#F5D878",fontFamily:"Georgia,serif",margin:0}}>Passage Complete!</h2>
+      <div style={{display:"flex",gap:16}}>
+        {[{icon:"🔤",label:"Diacritics",v:dScore,t:dqs.length},{icon:"🌐",label:"Translation",v:tScore,t:tqs.length}].map((s,i)=>(
+          <div key={i} style={{textAlign:"center",background:"rgba(200,134,10,0.15)",border:"1px solid rgba(200,134,10,0.3)",borderRadius:13,padding:"14px 20px"}}>
+            <div style={{fontSize:24,marginBottom:4}}>{s.icon}</div>
+            <div style={{fontSize:22,fontWeight:700,color:"#F5D878"}}>{s.v}/{s.t}</div>
+            <div style={{fontSize:11,color:"#C8A85A",marginTop:2}}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+      <button onClick={()=>{setPhase("read");setDScore(null);setTScore(null);}} style={{background:"linear-gradient(135deg,#C8860A,#F5B942)",border:"none",borderRadius:13,padding:"14px 28px",fontSize:15,color:"#1A0F02",fontWeight:700,cursor:"pointer"}}>← Back to Passage</button>
+    </div>
+  );
+
+  // Diacritics or Translation question phase
+  const qs=phase==="diacritics"?dqs:tqs;
+  const q=qs[qIdx];
+  const opts=q.opts;
+  const ans=q.ans;
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:16}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <div style={{flex:1,height:6,background:"rgba(255,255,255,0.1)",borderRadius:99}}>
+          <div style={{width:`${(qIdx/qs.length)*100}%`,height:"100%",background:phase==="diacritics"?"linear-gradient(90deg,#C8860A,#F5B942)":"linear-gradient(90deg,#1A6B5A,#5DC8A8)",borderRadius:99,transition:"width 0.4s"}}/>
+        </div>
+        <span style={{fontSize:11,color:"#C8A85A",whiteSpace:"nowrap"}}>{qIdx+1}/{qs.length}</span>
+      </div>
+      <div style={{background:phase==="diacritics"?"rgba(200,134,10,0.08)":"rgba(26,107,90,0.08)",border:`1px solid ${phase==="diacritics"?"rgba(200,134,10,0.25)":"rgba(26,107,90,0.3)"}`,borderRadius:13,padding:"14px 16px"}}>
+        <div style={{fontSize:11,fontWeight:700,color:phase==="diacritics"?"#C8860A":"#5DC8A8",letterSpacing:1,marginBottom:6}}>{phase==="diacritics"?"🔤 DIACRITICS CHALLENGE":"🌐 TRANSLATION CHALLENGE"}</div>
+        {phase==="diacritics"
+          ? <div style={{fontSize:15,color:"#F0E6C8"}}>Choose the correctly vowelled form of: <strong style={{fontSize:22,fontFamily:"serif",color:"#F5D878",direction:"rtl"}}>{q.plain}</strong></div>
+          : <div style={{fontSize:22,color:"#F5D878",fontFamily:"serif",direction:"rtl",textAlign:"right",lineHeight:1.8}}>{q.ar}</div>
+        }
+      </div>
+      <div style={{display:"flex",flexDirection:"column",gap:8}}>
+        {opts.map((opt,i)=>{
+          let bg="rgba(255,255,255,0.06)",border="1px solid rgba(255,255,255,0.12)",color="#F0E6C8";
+          if(rev&&i===ans){bg="rgba(100,200,120,0.2)";border="1px solid #64C878";color="#A8EDBE";}
+          if(rev&&i===sel&&i!==ans){bg="rgba(220,80,80,0.2)";border="1px solid #DC5050";color="#F4A0A0";}
+          return <button key={i} onClick={()=>choose(i,opts,ans)} style={{background:bg,border,color,borderRadius:12,padding:"13px 16px",fontSize:18,cursor:rev?"default":"pointer",textAlign:"center",fontFamily:"serif",direction:"rtl",transition:"all 0.25s"}}>{opt}</button>;
+        })}
+      </div>
+      {rev&&<div style={{background:"rgba(200,134,10,0.12)",border:"1px solid rgba(200,134,10,0.3)",borderRadius:10,padding:"10px 14px",fontSize:13,color:"#E8C878"}}>💡 {phase==="diacritics"?q.exp:"Correct answer selected."}</div>}
+    </div>
   );
 }
 
@@ -396,20 +1100,27 @@ function BuildSentence({ q, onResult }) {
   );
 }
 
-function HomeScreen({ xp, level, completed, onStart }) {
+function HomeScreen({ xp, level, completed, onStart, mode, setMode }) {
   return (
     <div style={{display:"flex",flexDirection:"column",gap:20,paddingBottom:20}}>
       <div style={{background:"linear-gradient(135deg,rgba(200,134,10,0.2),rgba(26,107,90,0.15))",border:"1px solid rgba(200,134,10,0.3)",borderRadius:20,padding:"26px 22px",textAlign:"center"}}>
         <div style={{fontSize:50,marginBottom:6}}>🌙</div>
         <h1 style={{fontSize:26,color:"#F5D878",margin:"0 0 4px",fontFamily:"Georgia, serif"}}>نَحْوُ الْعَرَبِيَّة</h1>
-        <p style={{fontSize:12,color:"#C8A85A",margin:"0 0 10px"}}>Ten Lessons of Arabic · Based on Das Sabaq</p>
+        <p style={{fontSize:12,color:"#C8A85A",margin:"0 0 10px"}}>{mode==="beginner"?"Ten Lessons of Arabic · Das Sabaq":"Tasheel al-Nahw · Intermediate Grammar"}</p>
         <div style={{fontSize:12,color:"rgba(240,230,200,0.55)",display:"flex",justifyContent:"center",gap:18}}>
-          <span>📚 {completed.size}/{UNITS.reduce((a,u)=>a+u.lessons.length,0)} lessons</span>
+          <span>📚 {completed.size}/{(mode==="beginner"?UNITS:INTERMEDIATE_UNITS).reduce((a,u)=>a+u.lessons.length,0)} lessons</span>
           <span>⭐ {xp} XP</span><span>🏆 Lvl {level+1}</span>
         </div>
       </div>
-      {UNITS.map((unit,ui)=>{
-        const locked=ui>0&&!UNITS[ui-1].lessons.every(l=>completed.has(l.id));
+      <div style={{display:"flex",gap:8,marginBottom:4}}>
+        {[{k:"beginner",label:"🌱 Beginner",sub:"Das Sabaq"},{k:"intermediate",label:"📖 Intermediate",sub:"Tasheel al-Nahw"}].map(m=>(
+          <button key={m.k} onClick={()=>setMode(m.k)} style={{flex:1,padding:"10px 8px",borderRadius:12,border:`1.5px solid ${mode===m.k?"#C8860A":"rgba(255,255,255,0.1)"}`,background:mode===m.k?"rgba(200,134,10,0.2)":"rgba(255,255,255,0.04)",color:mode===m.k?"#F5D878":"rgba(240,230,200,0.5)",cursor:"pointer",fontSize:13,fontWeight:mode===m.k?700:400}}>
+            <div>{m.label}</div><div style={{fontSize:10,marginTop:2,opacity:0.7}}>{m.sub}</div>
+          </button>
+        ))}
+      </div>
+      {(mode==="beginner"?UNITS:INTERMEDIATE_UNITS).map((unit,ui)=>{
+        const units=mode==="beginner"?UNITS:INTERMEDIATE_UNITS;const locked=ui>0&&!units[ui-1].lessons.every(l=>completed.has(l.id));
         return (
           <div key={unit.id} style={{opacity:locked?0.45:1}}>
             <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:10}}>
@@ -531,32 +1242,56 @@ function ResultScreen({ passed, score, total, xpEarned, lessonTitle, onHome, onR
 }
 
 export default function App() {
-  const [screen,setScreen]=useState("home"), [activeLesson,setActiveLesson]=useState(null);
-  const [xp,setXp]=useState(0), [level,setLevel]=useState(0), [completed,setCompleted]=useState(new Set()), [lastResult,setLastResult]=useState(null);
+  const [mainTab,setMainTab]=useState("lessons");
+  const [screen,setScreen]=useState("home");
+  const [activeLesson,setActiveLesson]=useState(null);
+  const [activePassage,setActivePassage]=useState(null);
+  const [mode,setMode]=useState("beginner");
+  const [completedB,setCompletedB]=useState(new Set());
+  const [completedI,setCompletedI]=useState(new Set());
+  const [xp,setXp]=useState(0);
+  const [level,setLevel]=useState(0);
+  const [lastResult,setLastResult]=useState(null);
+
   const startLesson=(lesson)=>{setActiveLesson(lesson);setScreen("theory");};
+
   const handleComplete=(passed,score)=>{
     if(passed){
       const earned=activeLesson.xp;
       setXp(p=>{const n=p+earned,T=[0,60,150,280,440,640,880];let lv=0;while(lv<T.length-1&&n>=T[lv+1])lv++;setLevel(lv);return n;});
-      setCompleted(prev=>new Set([...prev,activeLesson.id]));
+      (mode==="beginner"?setCompletedB:setCompletedI)(prev=>new Set([...prev,activeLesson.id]));
     }
     setLastResult({passed,score,total:activeLesson.questions.length,xpEarned:passed?activeLesson.xp:0});
     setScreen("result");
   };
+
+  const goHome=()=>setScreen("home");
+
+  const headerTitle={lessons:"نَحْو",vocab:"بطاقات المفردات",practice:"مراجعة التمارين",reading:"القراءة العربية"};
+
   return (
     <div style={{minHeight:"100vh",background:"linear-gradient(160deg,#0D0A05 0%,#100E08 40%,#0A1210 100%)",color:"#F0E6C8",fontFamily:"Trebuchet MS, sans-serif",position:"relative"}}>
       <GeoBg/>
       <style>{"@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}} *{box-sizing:border-box} button:active{transform:scale(0.97)!important}"}</style>
       <div style={{position:"sticky",top:0,zIndex:10,background:"rgba(13,10,5,0.92)",backdropFilter:"blur(12px)",borderBottom:"1px solid rgba(200,134,10,0.2)",padding:"12px 20px",display:"flex",alignItems:"center",gap:12}}>
-        {screen!=="home"&&<button onClick={()=>setScreen("home")} style={{background:"none",border:"none",color:"#C8860A",fontSize:22,cursor:"pointer",padding:0}}>←</button>}
-        <span style={{fontSize:22,fontFamily:"serif"}}>نَحْو</span>
+        {screen!=="home"&&<button onClick={goHome} style={{background:"none",border:"none",color:"#C8860A",fontSize:22,cursor:"pointer",padding:0}}>←</button>}
+        <span style={{fontSize:20,fontFamily:"serif",color:"#F5D878"}}>{screen==="home"?headerTitle[mainTab]:"نَحْو"}</span>
         <XPBar xp={xp} level={level}/>
       </div>
       <div style={{maxWidth:560,margin:"0 auto",padding:"22px 18px"}}>
-        {screen==="home"&&<HomeScreen xp={xp} level={level} completed={completed} onStart={startLesson}/>}
+        {screen==="home"&&(
+          <>
+            <NavTabs tab={mainTab} setTab={setMainTab}/>
+            {mainTab==="lessons"&&<HomeScreen xp={xp} level={level} completed={mode==="beginner"?completedB:completedI} onStart={startLesson} mode={mode} setMode={setMode}/>}
+            {mainTab==="vocab"&&<FlashcardScreen/>}
+            {mainTab==="practice"&&<PracticeScreen completedB={completedB} completedI={completedI} onStart={startLesson} setMode={setMode}/>}
+            {mainTab==="reading"&&<ReadingScreen onSelect={p=>{setActivePassage(p);setScreen("reading_passage");}}/>}
+          </>
+        )}
         {screen==="theory"&&activeLesson&&<TheoryScreen lesson={activeLesson} onContinue={()=>setScreen("quiz")}/>}
         {screen==="quiz"&&activeLesson&&<QuizScreen lesson={activeLesson} onComplete={handleComplete}/>}
-        {screen==="result"&&lastResult&&<ResultScreen {...lastResult} lessonTitle={activeLesson?.titleEn} onHome={()=>setScreen("home")} onRetry={()=>setScreen("theory")}/>}
+        {screen==="result"&&lastResult&&<ResultScreen {...lastResult} lessonTitle={activeLesson?.titleEn} onHome={goHome} onRetry={()=>setScreen("theory")}/>}
+        {screen==="reading_passage"&&activePassage&&<PassageScreen passage={activePassage}/>}
       </div>
     </div>
   );
